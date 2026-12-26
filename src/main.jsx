@@ -10,9 +10,7 @@ createRoot(document.getElementById("root")).render(
 );
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
-      // Установка локального приложения остаётся доступной через иконки манифеста.
-    });
+  navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
+    // Установка локального приложения остаётся доступной через иконки манифеста.
   });
 }

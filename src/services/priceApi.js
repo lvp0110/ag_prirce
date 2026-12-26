@@ -230,8 +230,11 @@ const loadPriceListForRegion = async (regionCode) => {
 };
 
 const loadLocalSnapshot = async () => {
-  await fetchLocalMeta();
-  applyCatalogToCache(await fetchLocalRegionCatalog());
+  const [, catalog] = await Promise.all([
+    fetchLocalMeta(),
+    fetchLocalRegionCatalog(),
+  ]);
+  applyCatalogToCache(catalog);
 
   if (!cache.selectedRegion || !cache.regions.includes(cache.selectedRegion)) {
     cache.selectedRegion = pickDefaultRegion(cache.regions);
