@@ -11,6 +11,8 @@ import { useEffect, useState } from "react";
 const withBase = (path) =>
   `${import.meta.env.BASE_URL}${String(path).replace(/^\//, "")}`;
 
+const useStaticSnapshot = import.meta.env.VITE_STATIC_PRICE === "1";
+
 const fetchJson = async (path) => {
   const response = await fetch(path, {
     method: "GET",
@@ -24,6 +26,9 @@ const fetchJson = async (path) => {
 };
 
 const fetchPriceJson = async (localPath, staticPath) => {
+  if (useStaticSnapshot) {
+    return fetchJson(withBase(staticPath));
+  }
   try {
     return await fetchJson(withBase(localPath));
   } catch (localError) {
@@ -315,7 +320,7 @@ export const ensurePriceDataLoaded = async (options = {}) => {
 
   await cache.loadingPromise;
 
-  if (!cache.error) {
+  if (!cache.error && !useStaticSnapshot) {
     void refreshFromNetwork();
   }
 };

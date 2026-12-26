@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:pages": "GITHUB_PAGES=1 vite build",
+    "build:pages": "GITHUB_PAGES=1 VITE_STATIC_PRICE=1 vite build",
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview",
