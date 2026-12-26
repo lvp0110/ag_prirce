@@ -1,0 +1,62 @@
+[
+  {
+    "id": 7,
+    "code": "ovb",
+    "name": "Новосибирск"
+  },
+  {
+    "id": 8,
+    "code": "pee",
+    "name": "Пермь"
+  },
+  {
+    "id": 9,
+    "code": "sgc",
+    "name": "Сургут"
+  },
+  {
+    "id": 10,
+    "code": "tjm",
+    "name": "Тюмень"
+  },
+  {
+    "id": 13,
+    "code": "UFA",
+    "name": "Уфа"
+  },
+  {
+    "id": 11,
+    "code": "сek",
+    "name": "Челябинск"
+  },
+  {
+    "id": 1,
+    "code": "msk",
+    "name": "Москва"
+  },
+  {
+    "id": 2,
+    "code": "ural",
+    "name": "Екатеринбург"
+  },
+  {
+    "id": 3,
+    "code": "minsk",
+    "name": "Минск"
+  },
+  {
+    "id": 4,
+    "code": "kazakhstan",
+    "name": "Казахстан"
+  },
+  {
+    "id": 5,
+    "code": "south",
+    "name": "Юг"
+  },
+  {
+    "id": 6,
+    "code": "kazan",
+    "name": "Казань"
+  }
+]
