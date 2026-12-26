@@ -1,14 +1,14 @@
-const CACHE = "agprice-shell-v8";
+const CACHE = "agprice-shell-v9";
 const BASE = new URL("./", self.location).pathname;
 
 const shellUrls = () => [
   BASE,
   `${BASE}manifest.webmanifest`,
-  `${BASE}favicon-32.png?v=price3`,
-  `${BASE}favicon-48.png?v=price3`,
-  `${BASE}apple-touch-icon.png?v=price3`,
-  `${BASE}icon-192.png?v=price3`,
-  `${BASE}icon-512.png?v=price3`,
+  `${BASE}favicon-32.png?v=price4`,
+  `${BASE}favicon-48.png?v=price4`,
+  `${BASE}apple-touch-icon.png?v=price4`,
+  `${BASE}icon-192.png?v=price4`,
+  `${BASE}icon-512.png?v=price4`,
   `${BASE}logo-header.png`,
   `${BASE}data/meta.json`,
   `${BASE}data/regions.json`,
@@ -49,12 +49,12 @@ const precacheApp = async () => {
       }
     }
   } catch {
-    // Первая установка не должна ждать сеть: оболочка догрузится при открытии.
+    // Без сети приложение откроется из уже сохранённой копии.
   }
 
   await Promise.allSettled(
     [...pending].map(async (assetUrl) => {
-      const response = await fetch(assetUrl);
+      const response = await fetch(assetUrl, { cache: "reload" });
       if (!response.ok) return;
       await cache.put(assetUrl, response.clone());
       const type = response.headers.get("content-type") || "";
@@ -63,7 +63,7 @@ const precacheApp = async () => {
       await Promise.allSettled(
         collectAssetUrls(css, assetUrl).map(async (fontUrl) => {
           if (!sameOrigin(new URL(fontUrl))) return;
-          const fontResponse = await fetch(fontUrl);
+          const fontResponse = await fetch(fontUrl, { cache: "reload" });
           if (fontResponse.ok) await cache.put(fontUrl, fontResponse);
         })
       );
@@ -101,21 +101,13 @@ self.addEventListener("fetch", (event) => {
         (await cache.match(request)) ||
         (request.mode === "navigate" ? await cache.match(BASE) : undefined);
 
-      const refresh = fetch(request).then(async (response) => {
+      try {
+        const response = await fetch(request, { cache: "reload" });
         await putIfOk(cache, request, response);
         if (request.mode === "navigate" && response.ok) {
           await cache.put(BASE, response.clone());
         }
         return response;
-      });
-
-      if (cached) {
-        void refresh.catch(() => {});
-        return cached;
-      }
-
-      try {
-        return await refresh;
       } catch (error) {
         if (cached) return cached;
         throw error;
