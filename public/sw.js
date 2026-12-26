@@ -1,4 +1,4 @@
-const CACHE = "agprice-shell-v9";
+const CACHE = "agprice-shell-v10";
 const BASE = new URL("./", self.location).pathname;
 
 const shellUrls = () => [

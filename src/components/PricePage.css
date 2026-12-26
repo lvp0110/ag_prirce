@@ -370,6 +370,8 @@
 
   .price-page__table thead th:nth-child(1),
   .price-page__table tbody tr:not(.price-page__detail-row) > td:nth-child(1),
+  .price-page__table thead th:nth-child(3),
+  .price-page__table tbody tr:not(.price-page__detail-row) > td:nth-child(3),
   .price-page__table thead th:nth-child(4),
   .price-page__table tbody tr:not(.price-page__detail-row) > td:nth-child(4),
   .price-page__table thead th:nth-child(5),
