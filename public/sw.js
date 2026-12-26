@@ -1,14 +1,14 @@
-const CACHE = "agprice-shell-v11";
+const CACHE = "agprice-shell-v12";
 const BASE = new URL("./", self.location).pathname;
 
 const shellUrls = () => [
   BASE,
   `${BASE}manifest.webmanifest`,
-  `${BASE}favicon-32.png?v=price5`,
-  `${BASE}favicon-48.png?v=price5`,
-  `${BASE}apple-touch-icon.png?v=price5`,
-  `${BASE}icon-192.png?v=price5`,
-  `${BASE}icon-512.png?v=price5`,
+  `${BASE}favicon-32.png?v=price6`,
+  `${BASE}favicon-48.png?v=price6`,
+  `${BASE}apple-touch-icon.png?v=price6`,
+  `${BASE}icon-192.png?v=price6`,
+  `${BASE}icon-512.png?v=price6`,
   `${BASE}logo-header.png`,
   `${BASE}data/meta.json`,
   `${BASE}data/regions.json`,
