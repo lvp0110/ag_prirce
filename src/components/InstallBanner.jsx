@@ -11,7 +11,7 @@ const InstallBanner = ({ prompt }) => {
         <p className="install-banner__title">Установить приложение</p>
         {canPrompt ? (
           <p className="install-banner__hint">
-            Прайс можно открывать с экрана телефона как отдельное приложение.
+            Прайс можно открывать как отдельное приложение.
           </p>
         ) : ios ? (
           <p className="install-banner__hint">
