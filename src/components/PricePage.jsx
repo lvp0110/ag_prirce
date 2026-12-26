@@ -9,6 +9,7 @@ import {
 import { filterPriceRows } from "./priceSearch";
 import { usePriceNarrowViewport } from "../hooks/usePriceNarrowViewport";
 import { downloadSelectedMaterialsExcel } from "../utils/xlsxExport.js";
+import InstallBanner from "./InstallBanner.jsx";
 import "./PricePage.css";
 
 function formatPriceCell(value) {
@@ -184,6 +185,7 @@ const PricePage = () => {
             <p className="price-page__updated">обновлён {updatedAtLabel}</p>
           ) : null}
         </div>
+        <InstallBanner />
         {error && (
           <p className="price-page__empty">
             Не удалось загрузить прайс: {error}

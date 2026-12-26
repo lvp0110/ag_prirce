@@ -1,0 +1,72 @@
+.install-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px;
+  padding: 12px 14px;
+  border: 1px solid #6cabc8;
+  border-radius: 8px;
+  background: #eef6fa;
+}
+
+.install-banner__text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.install-banner__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1d21;
+}
+
+.install-banner__hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #3d4650;
+}
+
+.install-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.install-banner__install,
+.install-banner__close {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.install-banner__install {
+  border: 1px solid #5a9ab5;
+  background: #6cabc8;
+  color: #fff;
+}
+
+.install-banner__close {
+  border: 1px solid #c9d0d6;
+  background: #fff;
+  color: #1a1d21;
+}
+
+@media (max-width: 569px) {
+  .install-banner__actions,
+  .install-banner__install,
+  .install-banner__close {
+    width: 100%;
+  }
+
+  .install-banner__actions {
+    flex-direction: column;
+  }
+}

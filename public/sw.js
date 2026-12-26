@@ -1,4 +1,4 @@
-const CACHE = "agprice-shell-v4";
+const CACHE = "agprice-shell-v5";
 const BASE = new URL("./", self.location).pathname;
 
 const shellUrls = () => [
@@ -92,7 +92,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (!sameOrigin(url)) return;
+  if (!sameOrigin(url) || url.pathname.endsWith("/sw.js")) return;
 
   event.respondWith(
     (async () => {
