@@ -8,6 +8,9 @@ import { useEffect, useState } from "react";
  *
  * Локальный сервер при наличии сети обновляет снимок из ConstrTodo.
  */
+const withBase = (path) =>
+  `${import.meta.env.BASE_URL}${String(path).replace(/^\//, "")}`;
+
 const fetchJson = async (path) => {
   const response = await fetch(path, {
     method: "GET",
@@ -18,6 +21,18 @@ const fetchJson = async (path) => {
     throw new Error(body?.error || `HTTP ${response.status}`);
   }
   return body;
+};
+
+const fetchPriceJson = async (localPath, staticPath) => {
+  try {
+    return await fetchJson(withBase(localPath));
+  } catch (localError) {
+    try {
+      return await fetchJson(withBase(staticPath));
+    } catch {
+      throw localError;
+    }
+  }
 };
 
 const NORMALIZE_SCHEMA_VERSION = 2;
@@ -116,14 +131,14 @@ const applyMeta = (body) => {
 };
 
 const fetchLocalMeta = async () => {
-  const body = await fetchJson("/local/price/meta");
+  const body = await fetchPriceJson("local/price/meta", "data/meta.json");
   applyMeta(body);
   return body;
 };
 
 const fetchLocalRegionCatalog = async () => {
   const rows = toActiveCatalog(
-    unwrapList(await fetchJson("/local/price/regions"))
+    unwrapList(await fetchPriceJson("local/price/regions", "data/regions.json"))
   );
   if (!rows.length) {
     throw new Error("локальный справочник регионов пуст");
@@ -160,8 +175,9 @@ const normalizeCommercePriceRow = (raw, regionCode) => {
 const fetchLocalPriceList = async (regionCode) => {
   const region = normalizeRegionName(regionCode);
   if (!region) return [];
-  const body = await fetchJson(
-    `/local/price/price-list/${encodeURIComponent(region)}`
+  const body = await fetchPriceJson(
+    `local/price/price-list/${encodeURIComponent(region)}`,
+    `data/price-list/${region}.json`
   );
   return unwrapList(body)
     .map((row) => normalizeCommercePriceRow(row, region))
@@ -226,7 +242,7 @@ const refreshFromNetwork = async () => {
   cache.refreshPromise = (async () => {
     const previousUpdatedAt = cache.sourceUpdatedAt;
     try {
-      const body = await fetchJson("/local/price/sync");
+      const body = await fetchJson(withBase("local/price/sync"));
       applyMeta(body);
       if (body?.data?.hasSnapshot && body?.data?.online) {
         await loadLocalSnapshot();

@@ -1,14 +1,15 @@
-const CACHE = "agprice-shell-v2";
+const CACHE = "agprice-shell-v3";
+const BASE = new URL("./", self.location).pathname;
 const SHELL = [
-  "/",
-  "/manifest.webmanifest",
-  "/favicon-32.png",
-  "/favicon-48.png",
-  "/apple-touch-icon.png",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/logo.png",
-  "/logo-header.png",
+  BASE,
+  `${BASE}manifest.webmanifest`,
+  `${BASE}favicon-32.png`,
+  `${BASE}favicon-48.png`,
+  `${BASE}apple-touch-icon.png`,
+  `${BASE}icon-192.png`,
+  `${BASE}icon-512.png`,
+  `${BASE}logo.png`,
+  `${BASE}logo-header.png`,
 ];
 
 self.addEventListener("install", (event) => {
@@ -28,6 +29,8 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request).then((cached) => cached || caches.match("/")))
+    fetch(event.request).catch(() =>
+      caches.match(event.request).then((cached) => cached || caches.match(BASE))
+    )
   );
 });

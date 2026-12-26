@@ -176,7 +176,7 @@ const PricePage = () => {
         <div className="price-page__heading">
           <img
             className="price-page__logo"
-            src="/logo-header.png"
+            src={`${import.meta.env.BASE_URL}logo-header.png`}
             alt="Acoustic Group"
           />
           <h1 className="price-page__title">Прайс</h1>
