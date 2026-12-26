@@ -10,6 +10,7 @@ import { filterPriceRows } from "./priceSearch";
 import { usePriceNarrowViewport } from "../hooks/usePriceNarrowViewport";
 import { downloadSelectedMaterialsExcel } from "../utils/xlsxExport.js";
 import InstallBanner from "./InstallBanner.jsx";
+import { useInstallPrompt } from "../hooks/useInstallPrompt.js";
 import "./PricePage.css";
 
 function formatPriceCell(value) {
@@ -81,6 +82,7 @@ const PricePage = () => {
   const [selectedMaterials, setSelectedMaterials] = useState([]);
   const [showSelectedOnly, setShowSelectedOnly] = useState(false);
   const isPriceNarrow = usePriceNarrowViewport();
+  const installPrompt = useInstallPrompt();
   const {
     list: priceList,
     error,
@@ -175,17 +177,34 @@ const PricePage = () => {
     <div className="price-page">
       <main className="price-page__main">
         <div className="price-page__heading">
-          <img
-            className="price-page__logo"
-            src={`${import.meta.env.BASE_URL}logo-header.png`}
-            alt="Acoustic Group"
-          />
+          {installPrompt.installed ? (
+            <img
+              className="price-page__logo"
+              src={`${import.meta.env.BASE_URL}logo-header.png`}
+              alt="Acoustic Group"
+            />
+          ) : (
+            <button
+              type="button"
+              className="price-page__logo-button"
+              onClick={() => {
+                void installPrompt.offerInstall();
+              }}
+              aria-label="Предложить установку приложения"
+            >
+              <img
+                className="price-page__logo"
+                src={`${import.meta.env.BASE_URL}logo-header.png`}
+                alt=""
+              />
+            </button>
+          )}
           <h1 className="price-page__title">Прайс</h1>
           {updatedAtLabel ? (
             <p className="price-page__updated">обновлён {updatedAtLabel}</p>
           ) : null}
         </div>
-        <InstallBanner />
+        <InstallBanner prompt={installPrompt} />
         {error && (
           <p className="price-page__empty">
             Не удалось загрузить прайс: {error}

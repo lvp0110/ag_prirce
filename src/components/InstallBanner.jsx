@@ -1,8 +1,7 @@
-import { useInstallPrompt } from "../hooks/useInstallPrompt.js";
 import "./InstallBanner.css";
 
-const InstallBanner = () => {
-  const { visible, canPrompt, ios, install, dismiss } = useInstallPrompt();
+const InstallBanner = ({ prompt }) => {
+  const { visible, canPrompt, ios, install, dismiss } = prompt;
 
   if (!visible) return null;
 

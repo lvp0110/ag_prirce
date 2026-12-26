@@ -23,6 +23,15 @@
   margin: 4px 0 0 4px;
 }
 
+.price-page__logo-button {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .price-page__logo {
   display: block;
   height: 48px;

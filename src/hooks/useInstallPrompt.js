@@ -21,6 +21,7 @@ export function useInstallPrompt() {
   );
   const [installed, setInstalled] = useState(() => isStandaloneDisplay());
   const [dismissed, setDismissed] = useState(() => wasDismissed());
+  const [requested, setRequested] = useState(false);
 
   useEffect(() => {
     const syncPrompt = () => {
@@ -41,6 +42,16 @@ export function useInstallPrompt() {
     };
   }, []);
 
+  const reveal = () => {
+    try {
+      sessionStorage.removeItem(DISMISS_KEY);
+    } catch {
+      // Повторный показ предложения не должен мешать работе прайса.
+    }
+    setDismissed(false);
+    setRequested(true);
+  };
+
   const dismiss = () => {
     try {
       sessionStorage.setItem(DISMISS_KEY, "1");
@@ -48,6 +59,7 @@ export function useInstallPrompt() {
       // Закрытие баннера не должно мешать работе прайса.
     }
     setDismissed(true);
+    setRequested(false);
   };
 
   const install = async () => {
@@ -60,17 +72,31 @@ export function useInstallPrompt() {
     if (choice?.outcome === "accepted") setInstalled(true);
   };
 
+  const offerInstall = async () => {
+    if (isStandaloneDisplay()) {
+      setInstalled(true);
+      return;
+    }
+    reveal();
+    if (deferredPrompt || window.__agpriceInstallPrompt) {
+      await install();
+    }
+  };
+
   const ios = isIosDevice();
   const android = isAndroidDevice();
   const canPrompt = Boolean(deferredPrompt);
-  const visible = !installed && !dismissed && (canPrompt || ios || android);
+  const visible =
+    !installed && !dismissed && (canPrompt || ios || android || requested);
 
   return {
     visible,
+    installed,
     canPrompt,
     ios,
     android,
     install,
+    offerInstall,
     dismiss,
   };
 }
