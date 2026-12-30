@@ -328,6 +328,26 @@ export const ensurePriceDataLoaded = async (options = {}) => {
   }
 };
 
+const refreshPublishedSnapshot = async () => {
+  if (!useStaticSnapshot) return;
+  if (cache.refreshPromise) return cache.refreshPromise;
+
+  cache.refreshPromise = (async () => {
+    try {
+      if (cache.loadingPromise) await cache.loadingPromise;
+      await loadLocalSnapshot();
+      cache.error = null;
+    } catch {
+      // Оставляем уже показанный снимок, если свежие файлы недоступны.
+    } finally {
+      cache.refreshPromise = null;
+      notifyListeners();
+    }
+  })();
+
+  return cache.refreshPromise;
+};
+
 export const subscribePriceData = (listener) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
@@ -368,7 +388,17 @@ export const usePriceData = () => {
 
     ensurePriceDataLoaded();
 
-    return unsubscribe;
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") {
+        void refreshPublishedSnapshot();
+      }
+    };
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+
+    return () => {
+      unsubscribe();
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
   }, []);
 
   return state;

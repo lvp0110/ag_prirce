@@ -4,9 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "20 * * * *"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -25,6 +27,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Refresh price snapshot
+        run: node scripts/syncPriceSnapshot.js
+      - name: Save refreshed snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Price snapshot is unchanged."
+          else
+            git commit -m "Refresh the published price snapshot."
+            git push
+          fi
       - run: npm run build:pages
       - uses: actions/upload-pages-artifact@v3
         with:

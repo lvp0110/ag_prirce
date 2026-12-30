@@ -36,6 +36,7 @@ export default [
       "server.js",
       "eslint.config.js",
       "server/**/*.js",
+      "scripts/**/*.js",
     ],
     languageOptions: {
       ecmaVersion: 2020,
